@@ -59,7 +59,8 @@ describe('seal/open', () => {
 
   it('files round-trip byte for byte', async () => {
     const tl = mockTimelock(10);
-    const data = crypto.getRandomValues(new Uint8Array(300_000));
+    const data = new Uint8Array(300_000);
+    for (let i = 0; i < data.length; i += 65536) crypto.getRandomValues(data.subarray(i, i + 65536)); // 64 KiB cap per call
     const s = await seal({ kind: 'file', name: 'report.pdf', type: 'application/pdf', data }, { round: 1, link: false }, tl);
     const p = await open(s.blob, tl);
     expect(p.kind).toBe('file');
