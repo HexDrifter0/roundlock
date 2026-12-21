@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Roundlock · seal it until a time, not even you can open it early</title>
+    <meta name="description" content="Timelock encryption in your browser. Seal a message or file to a future drand round. Nobody can open it before then: not the recipient, not you, not the server." />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b0e10" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://roundlock.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Roundlock" />
+    <meta property="og:description" content="Seal a message or file until a set time. Opens on its own when the drand round lands." />
+    <meta property="og:url" content="https://roundlock.pages.dev/" />
+    <meta property="og:image" content="https://roundlock.pages.dev/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Roundlock home">
+        <img src="/favicon-32.png" alt="" width="24" height="24" />
+        <span>roundlock</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/">Seal</a>
+        <a href="/open">Open a file</a>
+        <a href="/how">How it works</a>
+        <a href="https://github.com/HexDrifter0/roundlock" rel="noopener">Source</a>
+      </nav>
+      <div class="beacon" aria-live="off">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span>drand round <b id="live-round" class="mono">…</b></span>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="foot">
+      <p>Encryption runs in this tab. The server only ever holds ciphertext. MIT licensed. Timelock by <a href="https://drand.love" rel="noopener">drand</a> quicknet and <a href="https://github.com/drand/tlock-js" rel="noopener">tlock-js</a>.</p>
+    </footer>
+    <noscript><p class="noscript">Roundlock encrypts in your browser, so it needs JavaScript.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
